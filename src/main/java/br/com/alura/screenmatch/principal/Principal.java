@@ -1,5 +1,6 @@
 package br.com.alura.screenmatch.principal;
 
+import br.com.alura.screenmatch.model.DadosEpisodio;
 import br.com.alura.screenmatch.model.DadosSerie;
 import br.com.alura.screenmatch.model.DadosTemporada;
 import br.com.alura.screenmatch.service.ConsumoApi;
@@ -28,17 +29,19 @@ public class Principal {
         DadosSerie dados = conversor.obterDados(json, DadosSerie.class);
         System.out.println(dados);
 
-        List<DadosTemporada> temporada = new ArrayList<>();
+        List<DadosTemporada> temporadas = new ArrayList<>();
 
         for ( int i = 1; i <= dados.totalTemporadas(); i++){
 
             json = consumo.obterDados(ENDERECO + nomeSerie.replace(" ", "+") + "&Season="+ i + API_KEY);;
             DadosTemporada dadosTemporada = conversor.obterDados(json, DadosTemporada.class);
-            temporada.add(dadosTemporada);
+            temporadas.add(dadosTemporada);
 
         }
 
-        temporada.forEach(System.out::println);
+        temporadas.forEach(System.out::println);
+
+        temporadas.forEach( t -> t.episodios().forEach( e -> System.out.println(e.titulo())));
     }
 
 }
